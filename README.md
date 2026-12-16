@@ -1,59 +1,50 @@
-# Airport-Connectivity-Visualization
-Interactive world map showing airport connectivity using OpenFlights data and D3.js.
-# Where Can You Go? A World Map of Airport Connectivity (2024)
+# Where Can You Go? Airport Connectivity Map
 
-**By Charlie Ratliff & Felipe Castellanos**  
-Visualizing airports, airlines, planes, and commercial routes using data from [OpenFlights.org](https://openflights.org/).
+An interactive world map of commercial air travel. Every airport is a bubble sized and colored by how many routes leave it, so the world's hubs stand out at a glance.
 
-## Overview
+**[Open the live map](https://castellanossfelipe.github.io/projects/airport-vis/index.html)**
 
-This project uses proportional symbol mapping to visualize global airport connectivity. Each airport is represented by a bubble whose size reflects the number of outgoing routes, making it easy to identify major air travel hubs across continents. In order to develop the visualization, we relied on the [D3.js Graph Gallery's Bubble map instructions](https://d3-graph-gallery.com/bubblemap.html).
+![Bubble map of the world where each airport is a circle sized and colored by its number of routes](https://castellanossfelipe.github.io/images/airport-visualization.webp)
 
-## Dataset
+Built for a Data Visualization course at Davidson College (Spring 2025) by Felipe Castellanos Suárez and Charlie Ratliff.
 
-We used a [Kaggle compilation of OpenFlights’ dataset](https://www.kaggle.com/datasets/ahmadrafiee/airports-airlines-planes-and-routes-update-2024?resource=download&select=airports.csv) containing over 10,000 data points across four CSVs:
+## Features
 
-- **`airlines.csv`** — Airline identifiers and info  
-- **`airports.csv`** — Coordinates and metadata of each airport  
-- **`airplanes.csv`** — Aircraft metadata (not central to this vis)  
-- **`routes.csv`** — Origin-destination routes for commercial airlines  
+- **Proportional symbol map:** bubble size and color show each airport's number of outgoing routes.
+- **Connection-range filter:** a slider hides airports below a minimum number of routes, to focus on hubs.
+- **Tooltips:** airport name, IATA code and route count on hover.
+- **Accessibility:** colorblind-safe [ColorBrewer](https://colorbrewer2.org/) palette, a grayscale mode, ARIA labels, keyboard navigation between airports with the arrow keys, and fixes from a [WAVE](https://wave.webaim.org/) accessibility audit.
 
-_Data cleaning was minimal as no unusable data points are possible within the dataset. We simply reduced the columns of **`airports.csv`** and **`routes.csv`**._
+## Data
 
-## Visualization Description
+[OpenFlights](https://openflights.org/) data, via a [Kaggle compilation](https://www.kaggle.com/datasets/ahmadrafiee/airports-airlines-planes-and-routes-update-2024): 7,698 airports and 67,663 route records.
 
-### Title:  
-**Where Can You Go? A World Map of Airport Connectivity (2024)**
+[`data/data_cleanup.py`](data/data_cleanup.py) counts outgoing routes per airport, joins each count to the airport's name, city and coordinates, and drops airports with no location. The result is 3,252 route-serving airports in [`data/cleaned_airport_data.csv`](data/cleaned_airport_data.csv).
 
-### Visualization Features
+## Who did what
 
-- **Proportional Symbol Map:** Bubble size corresponds to the number of outgoing routes.
-- **Interactive Tooltips:** Show airport name, IATA code, and route count on hover.
-- **Color Scale:** Accessible and colorblind-friendly color schemes from [ColorBrewer2](https://colorbrewer2.org/).
-- **Grayscale Mode:** Optional for visual accessibility.
-- **Responsive Layout & Readable Labels:** Works on various screen sizes.
+- **Felipe:** all data processing, the choice of D3 and Leaflet, building and iterating on the map, and the accessibility work.
+- **Charlie:** the course report and the landing page.
 
-## Tech Stack
+## Tech stack
 
-- **D3.js v7**
-- **leaflet.js** for rendering background map
-- **HTML/CSS/JS** — Simple static frontend
+- [D3.js v7](https://d3js.org/) for the bubbles, legend and interactions
+- [Leaflet](https://leafletjs.com/) for the base map
+- Plain HTML, CSS and JavaScript, no build step
+- Python for data cleaning
 
-## Running the Project
+The bubble-map approach follows the [D3 Graph Gallery bubble map](https://d3-graph-gallery.com/bubblemap.html) tutorial.
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/yourusername/airport-connectivity-map.git
-   cd airport-connectivity-map
-   ```
+## Run it locally
 
-2. Start a local server (Python example):
-   ```bash
-   python -m http.server
-   ```
+```bash
+git clone https://github.com/castellanossfelipe/airport-connectivity-visualization.git
+cd airport-connectivity-visualization
+python3 -m http.server
+```
 
-3. Open `index.html` in your browser.
+Then open <http://localhost:8000>. To rebuild the cleaned data, run `python3 data/data_cleanup.py` from the repo root.
 
 ## License
 
-MIT License
+[MIT](LICENSE)
