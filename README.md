@@ -13,7 +13,7 @@ Built for a Data Visualization course at Davidson College (Spring 2025) by Felip
 - **Proportional symbol map:** bubble size and color show each airport's number of outgoing routes.
 - **Connection-range filter:** a slider hides airports below a minimum number of routes, to focus on hubs.
 - **Tooltips:** airport name, IATA code and route count on hover.
-- **Accessibility:** colorblind-safe [ColorBrewer](https://colorbrewer2.org/) palette, a grayscale mode, ARIA labels, keyboard navigation between airports with the arrow keys, and fixes from a [WAVE](https://wave.webaim.org/) accessibility audit.
+- **Accessibility:** a single-hue, colorblind-safe [ColorBrewer](https://colorbrewer2.org/) palette, ARIA labels, keyboard navigation between airports with the arrow keys, and fixes from a [WAVE](https://wave.webaim.org/) accessibility audit.
 
 ## Data
 
